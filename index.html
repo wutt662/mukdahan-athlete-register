@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ระบบขึ้นทะเบียนนักกีฬาออนไลน์ – สมาคมกีฬาจังหวัดมุกดาหาร</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#F8FAFC;--card:#fff;--ink:#0F1B33;--mute:#5B6678;--line:#D9E0EA;--navy:#12285C;--em:#0E9F6E;--emsoft:#E6F6EF;--err:#C0392B;--on:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1220;--card:#131C30;--ink:#EAF0FA;--mute:#9AA7BD;--line:#27344F;--navy:#7FA2FF;--em:#34D399;--emsoft:#0F2A24;--err:#F28B82;--on:#0B1220}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans Thai",system-ui,sans-serif;min-height:100%}
+header{max-width:800px;margin:0 auto;padding:20px 16px 8px;display:flex;align-items:center;gap:14px}
+.logo{width:52px;height:52px;flex:none}
+header h1{font-size:1.2rem;margin:0;line-height:1.3}
+header p{margin:0;color:var(--mute);font-size:.85rem}
+header button{margin-left:auto;background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;font-size:.85rem;cursor:pointer}
+main{max-width:800px;margin:0 auto;padding:8px 16px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 8px 30px rgba(18,40,92,.07)}
+.steps{display:flex;gap:6px;margin-bottom:6px}
+.steps div{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.steps div.done{background:var(--em)}.steps div.cur{background:var(--navy)}
+.stepname{color:var(--mute);font-size:.85rem;margin:0 0 18px}
+h2{margin:0 0 16px;font-size:1.3rem;color:var(--navy)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.full{grid-column:1/-1}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.card{padding:18px}}
+label{display:block;font-size:.88rem;font-weight:500;margin-bottom:4px}
+input,select{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+input:focus,select:focus,button:focus-visible,.opt:focus-within{outline:3px solid color-mix(in srgb,var(--navy) 35%,transparent);border-color:var(--navy)}
+input[readonly]{background:var(--bg);color:var(--mute)}
+.err{color:var(--err);font-size:.8rem;min-height:1.1em;margin-top:2px}
+.bad{border-color:var(--err)}
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:560px){.types{grid-template-columns:1fr}}
+.opt{border:1.5px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;display:block;font-weight:500}
+.opt input{width:auto;margin-right:8px;accent-color:var(--navy)}
+.opt small{display:block;color:var(--mute);font-weight:400;font-size:.8rem;margin-left:24px}
+.opt:has(input:checked){border-color:var(--navy);background:var(--emsoft)}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:16px;text-align:center;color:var(--mute);cursor:pointer;display:flex;gap:14px;align-items:center;justify-content:center;min-height:150px}
+.drop.over{border-color:var(--em);background:var(--emsoft)}
+.drop img{width:90px;height:120px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.docs{display:grid;gap:10px}
+.doc{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.92rem}
+.doc span{flex:1}.doc em{font-style:normal;color:var(--mute);font-size:.8rem}
+.doc input{display:none}.doc b{font-weight:500;color:var(--navy);border:1px solid var(--navy);border-radius:8px;padding:4px 10px;cursor:pointer;font-size:.82rem}
+.doc.ok{background:var(--emsoft);border-color:var(--em)}
+.nav{display:flex;justify-content:space-between;margin-top:24px;gap:10px}
+.btn{border:0;border-radius:10px;padding:12px 24px;font:inherit;font-weight:500;cursor:pointer;background:var(--navy);color:var(--on)}
+.btn.sec{background:none;color:var(--ink);border:1.5px solid var(--line)}
+.btn[hidden]{display:none}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-size:.92rem}
+.chk input{width:auto;margin-top:6px;accent-color:var(--navy)}
+.hide{display:none!important}
+.ok-box{text-align:center;padding:16px 0}
+.ref{font-size:1.6rem;font-weight:700;color:var(--em);letter-spacing:.04em}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+td,th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
+.tag{border-radius:999px;padding:2px 10px;font-size:.78rem;background:var(--line)}.tag.a{background:var(--emsoft);color:var(--em)}
+.tablewrap{overflow-x:auto}
+</style>
+</head>
+<body>
+<header>
+  <svg class="logo" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="var(--navy)"/><circle cx="26" cy="26" r="17" fill="none" stroke="var(--card)" stroke-width="2"/><path d="M26 13l3.5 8 8.5.7-6.5 5.6 2 8.4-7.5-4.5-7.5 4.5 2-8.4-6.5-5.6 8.5-.7z" fill="var(--em)"/></svg>
+  <div><h1>ระบบขึ้นทะเบียนนักกีฬาออนไลน์</h1><p>สมาคมกีฬาจังหวัดมุกดาหาร · การกีฬาแห่งประเทศไทย</p></div>
+  <button id="tog" type="button">เจ้าหน้าที่</button>
+</header>
+<main>
+<section id="applicant" class="card">
+  <div class="steps" id="bars"><div></div><div></div><div></div><div></div></div>
+  <p class="stepname" id="sname"></p>
+  <form id="f" novalidate>
+    <div data-s="0">
+      <h2>ประเภทและชนิดกีฬา</h2>
+      <label>ประเภทที่ขอขึ้นทะเบียน</label>
+      <div class="types">
+        <label class="opt"><input type="radio" name="type" value="birth">ตามสูติบัตร<small>ตามภูมิลำเนาที่เกิด</small></label>
+        <label class="opt"><input type="radio" name="type" value="school">ตามสถานศึกษา<small>กำลังศึกษาอยู่</small></label>
+        <label class="opt"><input type="radio" name="type" value="work">ตามสถานประกอบอาชีพ<small>ทำงานอยู่ในจังหวัด</small></label>
+      </div><div class="err" data-e="type"></div>
+      <div style="margin-top:14px"><label for="sport">ชนิดกีฬา</label><input id="sport" name="sport" list="sports" placeholder="เช่น ฟุตบอล, กรีฑา, เทเบิลเทนนิส"><datalist id="sports"><option>กรีฑา<option>ฟุตบอล<option>วอลเลย์บอล<option>แบดมินตัน<option>เทเบิลเทนนิส<option>เทควันโด<option>มวยสากลสมัครเล่น<option>ว่ายน้ำ<option>จักรยาน<option>เปตอง</datalist><div class="err" data-e="sport"></div></div>
+    </div>
+
+    <div data-s="1" class="hide">
+      <h2>ข้อมูลส่วนตัว</h2>
+      <div class="grid">
+        <div><label for="fn">ชื่อ</label><input id="fn" name="fn" placeholder="ไม่ต้องมีคำนำหน้า"><div class="err" data-e="fn"></div></div>
+        <div><label for="ln">นามสกุล</label><input id="ln" name="ln" placeholder="นามสกุล"><div class="err" data-e="ln"></div></div>
+        <div><label for="sex">เพศ</label><select id="sex"><option value="">เลือก</option><option>ชาย</option><option>หญิง</option></select><div class="err" data-e="sex"></div></div>
+        <div><label for="dob">วันเกิด</label><input id="dob" type="date"><div class="err" data-e="dob"></div></div>
+        <div class="full"><label for="nid">เลขบัตรประชาชน 13 หลัก</label><input id="nid" inputmode="numeric" placeholder="X-XXXX-XXXXX-XX-X" maxlength="17" autocomplete="off"><div class="err" data-e="nid"></div></div>
+        <div class="full"><label for="prov">จังหวัดที่เกิด</label><select id="prov"></select><div class="err" data-e="prov"></div></div>
+        <div class="full"><label>รูปถ่ายหน้าตรง (ขนาด 1 นิ้ว)</label>
+          <label class="drop" id="drop" for="photo"><span id="dtxt">ลากรูปมาวางที่นี่ หรือแตะเพื่อเลือกไฟล์<br><small>JPG หรือ PNG</small></span><input id="photo" type="file" accept="image/*" hidden></label><div class="err" data-e="photo"></div></div>
+      </div>
+    </div>
+
+    <div data-s="2" class="hide">
+      <h2>ที่อยู่และสังกัด</h2>
+      <p style="margin:0 0 10px;color:var(--mute);font-size:.9rem"><b>ที่อยู่ปัจจุบัน</b></p>
+      <div class="grid">
+        <div><label for="no">บ้านเลขที่ / หมู่</label><input id="no" placeholder="เช่น 12 หมู่ 3"></div>
+        <div><label for="road">ถนน</label><input id="road" placeholder="ถ้ามี"></div>
+        <div><label for="zip">รหัสไปรษณีย์</label><input id="zip" inputmode="numeric" maxlength="5" placeholder="เช่น 49000"><div class="err" data-e="zip"></div></div>
+        <div><label for="sub">ตำบล/แขวง</label><input id="sub" list="subs" placeholder="พิมพ์หรือเลือก"><datalist id="subs"></datalist><div class="err" data-e="sub"></div></div>
+        <div><label for="dist">อำเภอ/เขต</label><input id="dist"><div class="err" data-e="dist"></div></div>
+        <div><label for="prov2">จังหวัด</label><input id="prov2"><div class="err" data-e="prov2"></div></div>
+        <div class="full"><label for="tel">โทรศัพท์</label><input id="tel" type="tel" inputmode="tel" placeholder="08X-XXX-XXXX"><div class="err" data-e="tel"></div></div>
+      </div>
+      <div id="blkSchool" class="hide" style="margin-top:22px"><p style="margin:0 0 10px"><b>สถานศึกษาปัจจุบัน</b></p>
+        <div class="grid"><div class="full"><label for="sch">ชื่อสถานศึกษา</label><input id="sch" placeholder="เช่น โรงเรียนมุกดาหาร"></div><div><label for="lvl">กำลังศึกษาระดับ</label><input id="lvl" placeholder="เช่น ม.4"></div><div><label for="stel">โทรศัพท์สถานศึกษา</label><input id="stel" type="tel"></div><div class="full"><label for="saddr">ที่ตั้ง (เลขที่ ถนน ตำบล อำเภอ จังหวัด รหัสไปรษณีย์)</label><input id="saddr"></div></div><div class="err" data-e="sch"></div></div>
+      <div id="blkWork" class="hide" style="margin-top:22px"><p style="margin:0 0 10px"><b>สถานประกอบอาชีพปัจจุบัน</b></p>
+        <div class="grid"><div class="full"><label for="org">ชื่อหน่วยงาน</label><input id="org"></div><div><label for="yy">ระยะเวลาทำงาน (ปี)</label><input id="yy" type="number" min="0"></div><div><label for="mm">เดือน</label><input id="mm" type="number" min="0" max="11"></div><div><label for="otel">โทรศัพท์หน่วยงาน</label><input id="otel" type="tel"></div><div><label for="oaddr">ที่ตั้ง</label><input id="oaddr"></div></div><div class="err" data-e="org"></div></div>
+    </div>
+
+    <div data-s="3" class="hide">
+      <h2>แนบหลักฐานและยืนยัน</h2>
+      <div class="docs" id="docs"></div>
+      <div class="err" data-e="docs"></div>
+      <label class="chk"><input type="checkbox" id="agree"><span>ข้าพเจ้ายืนยันว่าข้อมูลและเอกสารทั้งหมดเป็นความจริง และยอมรับว่าหากเอกสารไม่ถูกต้อง อาจถูกถอนสิทธิ์ในการสมัคร</span></label>
+      <div class="err" data-e="agree"></div>
+      <div class="grid" style="margin-top:14px"><div><label>วันที่ยื่นสมัคร</label><input id="today" readonly></div></div>
+    </div>
+    <div class="nav"><button type="button" class="btn sec" id="back">ย้อนกลับ</button><button type="button" class="btn" id="next">ถัดไป</button></div>
+  </form>
+</section>
+
+<section id="done" class="card hide"><div class="ok-box"><h2>ส่งใบสมัครแล้ว</h2><p>เลขที่ใบสมัครของคุณ</p><div class="ref" id="ref"></div><p style="color:var(--mute)">เจ้าหน้าที่จะตรวจสอบเอกสารและอนุมัติให้ในลำดับถัดไป</p><button class="btn" id="again" type="button">สมัครรายใหม่</button></div></section>
+
+<section id="admin" class="card hide"><h2>แดชบอร์ดเจ้าหน้าที่</h2><div class="tablewrap"><table><thead><tr><th>เลขที่</th><th>ชื่อ</th><th>ประเภท</th><th>กีฬา</th><th>สถานะ</th><th></th></tr></thead><tbody id="rows"></tbody></table></div><p id="empty" style="color:var(--mute)">ยังไม่มีใบสมัคร</p></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const TYPES={birth:"ตามสูติบัตร",school:"ตามสถานศึกษา",work:"ตามสถานประกอบอาชีพ"};
+const BASE=["สำเนาสูติบัตร","สำเนาบัตรประชาชน / ข้าราชการ","สำเนาทะเบียนบ้านที่อยู่ปัจจุบัน"];
+const DOCS={birth:[...BASE,"สำเนาทะเบียนบ้านที่ย้ายเข้าครั้งแรก"],school:[...BASE,"ใบรับรองจากสถานศึกษาฉบับจริง","สำเนาใบระเบียนการศึกษา"],work:[...BASE,"ใบรับรองจากผู้บังคับบัญชาระดับ ผอ.กองขึ้นไป","หนังสือรับรองการทำงานจริงจากสถานประกอบการ","หนังสือรับรองการทำงานจริงจากนายกสมาคมกีฬาจังหวัด","หนังสือรับรองการทำงานจริงจากศูนย์ กกท.จังหวัด"]};
+const PROV="กรุงเทพมหานคร,กระบี่,กาญจนบุรี,กาฬสินธุ์,กำแพงเพชร,ขอนแก่น,จันทบุรี,ฉะเชิงเทรา,ชลบุรี,ชัยนาท,ชัยภูมิ,ชุมพร,เชียงราย,เชียงใหม่,ตรัง,ตราด,ตาก,นครนายก,นครปฐม,นครพนม,นครราชสีมา,นครศรีธรรมราช,นครสวรรค์,นนทบุรี,นราธิวาส,น่าน,บึงกาฬ,บุรีรัมย์,ปทุมธานี,ประจวบคีรีขันธ์,ปราจีนบุรี,ปัตตานี,พระนครศรีอยุธยา,พะเยา,พังงา,พัทลุง,พิจิตร,พิษณุโลก,เพชรบุรี,เพชรบูรณ์,แพร่,ภูเก็ต,มหาสารคาม,มุกดาหาร,แม่ฮ่องสอน,ยโสธร,ยะลา,ร้อยเอ็ด,ระนอง,ระยอง,ราชบุรี,ลพบุรี,ลำปาง,ลำพูน,เลย,ศรีสะเกษ,สกลนคร,สงขลา,สตูล,สมุทรปราการ,สมุทรสงคราม,สมุทรสาคร,สระแก้ว,สระบุรี,สิงห์บุรี,สุโขทัย,สุพรรณบุรี,สุราษฎร์ธานี,สุรินทร์,หนองคาย,หนองบัวลำภู,อ่างทอง,อำนาจเจริญ,อุดรธานี,อุตรดิตถ์,อุทัยธานี,อุบลราชธานี".split(",");
+// ตัวอย่างข้อมูลรหัสไปรษณีย์ (ขยายเพิ่มได้) — หากไม่พบ ให้กรอกเอง
+const ZIP={"49000":{d:"เมืองมุกดาหาร",p:"มุกดาหาร",s:["มุกดาหาร","ศรีบุญเรือง","บางทรายใหญ่","ผึ่งแดด","บ้านโคก","นาสีนวน"]},"10200":{d:"พระนคร",p:"กรุงเทพมหานคร",s:["พระบรมมหาราชวัง","วังบูรพาภิรมย์"]}};
+const F=["ประเภท","ชนิดกีฬา","ข้อมูลส่วนตัว","ที่อยู่และสังกัด","เอกสารและยืนยัน"];
+const NAMES=["ขั้นที่ 1 จาก 4 · ประเภทและชนิดกีฬา","ขั้นที่ 2 จาก 4 · ข้อมูลส่วนตัว","ขั้นที่ 3 จาก 4 · ที่อยู่และสังกัด","ขั้นที่ 4 จาก 4 · แนบหลักฐานและยืนยัน"];
+let step=0,photo=null,files={},mem=[];
+$("prov").innerHTML='<option value="">เลือกจังหวัด</option>'+PROV.map(p=>`<option>${p}</option>`).join("");
+const td=new Date();$("today").value=td.toLocaleDateString("th-TH-u-ca-buddhist",{day:"numeric",month:"long",year:"numeric"});
+$("dob").max=td.toISOString().slice(0,10);
+const type=()=>(document.querySelector('[name=type]:checked')||{}).value;
+const setE=(k,m)=>{const e=document.querySelector(`[data-e=${k}]`);if(e)e.textContent=m||"";const i=$(k);if(i)i.classList.toggle("bad",!!m);return !m};
+
+$("nid").addEventListener("input",e=>{const d=e.target.value.replace(/\D/g,"").slice(0,13);const g=[1,4,5,2,1];let o=[],p=0;g.forEach(n=>{if(d.length>p)o.push(d.substr(p,n));p+=n});e.target.value=o.join("-")});
+const nidOK=v=>{const d=v.replace(/\D/g,"");if(d.length!==13)return false;let s=0;for(let i=0;i<12;i++)s+=+d[i]*(13-i);return (11-s%11)%10===+d[12]};
+
+$("zip").addEventListener("input",e=>{const z=ZIP[e.target.value];if(z){$("dist").value=z.d;$("prov2").value=z.p;$("subs").innerHTML=z.s.map(s=>`<option value="${s}">`).join("");if(z.s.length===1)$("sub").value=z.s[0]}});
+
+function setPhoto(f){if(!f||!f.type.startsWith("image/"))return;photo=f;const r=new FileReader();r.onload=()=>{$("dtxt").innerHTML=`<img src="${r.result}" alt="ตัวอย่างรูปถ่าย"><br><small>แตะเพื่อเปลี่ยนรูป</small>`;photo.url=r.result};r.readAsDataURL(f);setE("photo","")}
+$("photo").onchange=e=>setPhoto(e.target.files[0]);
+const dr=$("drop");["dragenter","dragover"].forEach(v=>dr.addEventListener(v,e=>{e.preventDefault();dr.classList.add("over")}));
+["dragleave","drop"].forEach(v=>dr.addEventListener(v,e=>{e.preventDefault();dr.classList.remove("over")}));
+dr.addEventListener("drop",e=>setPhoto(e.dataTransfer.files[0]));
+
+function buildDocs(){const t=type();if(!t)return;$("docs").innerHTML=DOCS[t].map((n,i)=>`<label class="doc ${files[n]?"ok":""}"><span>${n}<br><em>${files[n]||"PDF หรือรูปภาพ"}</em></span><b>${files[n]?"เปลี่ยน":"เลือกไฟล์"}</b><input type="file" accept=".pdf,image/*" data-n="${n}"></label>`).join("");
+document.querySelectorAll("#docs input").forEach(i=>i.onchange=()=>{if(i.files[0]){files[i.dataset.n]=i.files[0].name;buildDocs();setE("docs","")}})}
+
+function show(){document.querySelectorAll("[data-s]").forEach(d=>d.classList.toggle("hide",+d.dataset.s!==step));
+[...$("bars").children].forEach((b,i)=>b.className=i<step?"done":i===step?"cur":"");
+$("sname").textContent=NAMES[step];$("back").hidden=step===0;$("next").textContent=step===3?"ส่งใบสมัคร":"ถัดไป";
+const t=type();$("blkSchool").classList.toggle("hide",t!=="school");$("blkWork").classList.toggle("hide",t!=="work");
+if(step===3)buildDocs();window.scrollTo({top:0,behavior:"smooth"})}
+
+function valid(){let ok=true;const chk=(c,k,m)=>{if(!setE(k,c?"":m))ok=false};
+if(step===0){chk(type(),"type","เลือกประเภทที่ขอขึ้นทะเบียน");chk($("sport").value.trim(),"sport","ระบุชนิดกีฬา")}
+if(step===1){chk($("fn").value.trim(),"fn","กรอกชื่อ");chk($("ln").value.trim(),"ln","กรอกนามสกุล");chk($("sex").value,"sex","เลือกเพศ");chk($("dob").value,"dob","เลือกวันเกิด");
+chk(nidOK($("nid").value),"nid","เลขบัตรประชาชนไม่ถูกต้อง ตรวจสอบอีกครั้ง");chk($("prov").value,"prov","เลือกจังหวัดที่เกิด");chk(photo,"photo","อัปโหลดรูปถ่ายหน้าตรง")}
+if(step===2){chk(/^\d{5}$/.test($("zip").value),"zip","กรอกรหัสไปรษณีย์ 5 หลัก");chk($("sub").value.trim(),"sub","ระบุตำบล/แขวง");chk($("dist").value.trim(),"dist","ระบุอำเภอ/เขต");chk($("prov2").value.trim(),"prov2","ระบุจังหวัด");chk(/^0[\d\- ]{8,12}$/.test($("tel").value.trim()),"tel","กรอกเบอร์โทรศัพท์ให้ถูกต้อง");
+if(type()==="school")chk($("sch").value.trim(),"sch","ระบุชื่อสถานศึกษา");if(type()==="work")chk($("org").value.trim(),"org","ระบุชื่อหน่วยงาน")}
+if(step===3){chk(DOCS[type()].every(n=>files[n]),"docs","แนบเอกสารให้ครบทุกรายการ");chk($("agree").checked,"agree","ติ๊กยืนยันก่อนส่งใบสมัคร")}
+return ok}
+
+function load(){try{return JSON.parse(localStorage.getItem("apps")||"[]")}catch(e){return mem}}
+function save(a){mem=a;try{localStorage.setItem("apps",JSON.stringify(a))}catch(e){}}
+
+$("next").onclick=()=>{if(!valid())return;if(step<3){step++;show();return}
+const a=load(),ref="MKD-"+td.getFullYear()+"-"+String(a.length+1).padStart(4,"0");
+a.push({ref,name:$("fn").value+" "+$("ln").value,type:TYPES[type()],sport:$("sport").value,status:"รอตรวจสอบ"});save(a);
+$("ref").textContent=ref;$("applicant").classList.add("hide");$("done").classList.remove("hide")};
+$("back").onclick=()=>{step--;show()};
+$("again").onclick=()=>{$("f").reset();photo=null;files={};$("dtxt").innerHTML="ลากรูปมาวางที่นี่ หรือแตะเพื่อเลือกไฟล์<br><small>JPG หรือ PNG</small>";step=0;$("done").classList.add("hide");$("applicant").classList.remove("hide");show()};
+document.querySelectorAll("[name=type]").forEach(r=>r.onchange=()=>{files={};setE("type","")});
+
+function renderAdmin(){const a=load();$("empty").classList.toggle("hide",a.length>0);
+$("rows").innerHTML=a.map((r,i)=>`<tr><td>${r.ref}</td><td>${r.name}</td><td>${r.type}</td><td>${r.sport}</td><td><span class="tag ${r.status==="อนุมัติแล้ว"?"a":""}">${r.status}</span></td><td>${r.status==="อนุมัติแล้ว"?"":`<button class="btn" style="padding:6px 14px" data-i="${i}">อนุมัติ</button>`}</td></tr>`).join("");
+document.querySelectorAll("#rows button").forEach(b=>b.onclick=()=>{const a=load();a[b.dataset.i].status="อนุมัติแล้ว";save(a);renderAdmin()})}
+let adm=false;$("tog").onclick=()=>{adm=!adm;$("admin").classList.toggle("hide",!adm);$("applicant").classList.toggle("hide",adm);$("done").classList.add("hide");$("tog").textContent=adm?"กลับหน้าสมัคร":"เจ้าหน้าที่";if(adm)renderAdmin();else{$("applicant").classList.remove("hide")}};
+show();
+</script>
+</body>
+</html>
